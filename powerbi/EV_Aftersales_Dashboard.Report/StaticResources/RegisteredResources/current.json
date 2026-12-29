@@ -1,0 +1,17 @@
+{
+  "name": "Current • EV Service",
+  "dataColors": [
+    "#007F7B",
+    "#00BEB8",
+    "#263238",
+    "#80DAD4",
+    "#E8A23A",
+    "#D94A4A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#101820",
+  "tableAccent": "#00BEB8",
+  "good": "#00A67E",
+  "bad": "#D94A4A",
+  "neutral": "#E8A23A"
+}

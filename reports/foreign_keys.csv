@@ -1,0 +1,12 @@
+TABLE_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME
+fact_complaints,component_key,dim_component,component_key
+fact_complaints,day,dim_date,day
+fact_complaints,model_key,dim_model,model_key
+fact_issues,day,dim_date,day
+fact_issues,site,dim_site,site
+fact_recalls,component_key,dim_component,component_key
+fact_recalls,day,dim_date,day
+fact_recalls,model_key,dim_model,model_key
+fact_service_orders,day,dim_date,day
+fact_service_orders,site,dim_site,site
+fact_service_orders,unit_key,dim_unit,unit_key

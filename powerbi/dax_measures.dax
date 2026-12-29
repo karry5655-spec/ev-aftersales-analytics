@@ -1,0 +1,107 @@
+// 仅纳入已关闭 REPAIR 工单
+Total Service Orders = DISTINCTCOUNT(fact_service_orders[order_key])
+
+// 去重车辆及设备编号，可能含拖车
+Unique Units = DISTINCTCOUNT(fact_service_orders[unit_key])
+
+// 所选期内至少两张工单的设备数
+Repeat Service Units = COUNTROWS(FILTER(VALUES(fact_service_orders[unit_key]), [Total Service Orders] > 1)) + 0
+
+// 设备重复服务占比，不能解释为车主留存
+Repeat Service Rate = DIVIDE([Repeat Service Units],[Unique Units])
+
+// 开单至结束的自然日，包含等待
+Average Repair Duration = AVERAGE(fact_service_orders[minutes])/1440
+
+// 相邻开单日期间隔，前单可在所选期之前
+Average Service Interval = AVERAGE(fact_service_orders[gap_days])
+
+// 超过所属站点全期 P99 的工单
+Long Orders = SUM(fact_service_orders[long_flag])
+
+// 带延迟标记的工单占比
+Delay Rate = DIVIDE(SUM(fact_service_orders[has_delay]),[Total Service Orders])
+
+// 梅萨配件出库金额，美元，独立于工单
+Issued Value = SUM(fact_issues[total_issue_value])
+
+// 常备件出库金额
+Stock Value = SUM(fact_issues[stock_issue_value])
+
+// 专项订购件出库金额
+Special Value = SUM(fact_issues[special_order_issue_value])
+
+// 配件出库数量
+Issued Quantity = SUM(fact_issues[total_issue_quantity])
+
+// 专项订购件出库金额占比
+Special Share = DIVIDE([Special Value],[Issued Value])
+
+// 单月上下文的上月出库额
+Previous Month Issued = IF(HASONEVALUE(dim_date[mo]),CALCULATE([Issued Value],DATEADD(dim_date[day],-1,MONTH)))
+
+// 单月上下文的去年同期出库额
+Previous Year Issued = IF(HASONEVALUE(dim_date[mo]),CALCULATE([Issued Value],SAMEPERIODLASTYEAR(dim_date[day])))
+
+// 出库额环比
+Monthly Issue Growth = DIVIDE([Issued Value]-[Previous Month Issued],[Previous Month Issued])
+
+// 出库额同比
+Yearly Issue Growth = DIVIDE([Issued Value]-[Previous Year Issued],[Previous Year Issued])
+
+// 月度开单量环比
+Monthly Order Growth = VAR P = IF(HASONEVALUE(dim_date[mo]),CALCULATE([Total Service Orders],DATEADD(dim_date[day],-1,MONTH))) RETURN DIVIDE([Total Service Orders]-P,P)
+
+// 本年累计维修单
+Order YTD = TOTALYTD([Total Service Orders],dim_date[day])
+
+// 本年累计出库额
+Issued YTD = TOTALYTD([Issued Value],dim_date[day])
+
+// 所选站点内金额贡献
+Issue Contribution = DIVIDE([Issued Value],CALCULATE([Issued Value],ALLSELECTED(dim_site)))
+
+// 三个完整月出库金额均值
+Rolling 3M Issued = VAR T = DATESINPERIOD(dim_date[day], MAX(dim_date[day]), -3, MONTH) VAR M = CALCULATE(DISTINCTCOUNT(dim_date[mo]),REMOVEFILTERS(dim_date),T) RETURN IF(M=3 && HASONEVALUE(dim_date[mo]), CALCULATE([Issued Value],REMOVEFILTERS(dim_date),T)/3)
+
+// 2020 公交配件成本，含维护
+Total Parts Cost = SUM(fact_bus_cost[parts_usd])
+
+// 公交人工，报告按每小时 50 美元标准化
+Total Labor Cost = SUM(fact_bus_cost[labor_usd])
+
+// 公交标准化维保费用，含计划保养
+Standard Maintenance = SUM(fact_bus_cost[standard_usd])
+
+// 同口径公交配件占比
+Parts Cost Percentage = DIVIDE([Total Parts Cost],[Standard Maintenance])
+
+// 同口径公交人工占比
+Labor Cost Percentage = DIVIDE([Total Labor Cost],[Standard Maintenance])
+
+// 按里程加权的标准化维保成本
+USD per Mile = DIVIDE([Standard Maintenance],SUM(fact_bus_cost[miles]))
+
+// 去重 ODI 编号
+Complaints = DISTINCTCOUNT(fact_complaints[event_id])
+
+// 去重召回活动编号
+Recall Campaigns = DISTINCTCOUNT(fact_recalls[event_id])
+
+// 投诉涉及的车型
+Reported Models = COUNTROWS(SUMMARIZE(fact_complaints,dim_model[model]))
+
+// 投诉涉及的系统数
+Reported Systems = COUNTROWS(SUMMARIZE(fact_complaints,dim_component[system]))
+
+// 按报告量排序，不能衡量可靠性
+Model Volume Rank = RANKX(ALLSELECTED(dim_model[model]),[Complaints],,DESC,Dense)
+
+// 窗口充分的开单中 30 天内同设备再开单占比，含同日
+Next 30 Days = VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-30) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=30,1,0)),COUNTROWS(E))
+
+// 窗口充分的开单中 60 天内同设备再开单占比，含同日
+Next 60 Days = VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-60) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=60,1,0)),COUNTROWS(E))
+
+// 窗口充分的开单中 90 天内同设备再开单占比，含同日
+Next 90 Days = VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-90) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=90,1,0)),COUNTROWS(E))

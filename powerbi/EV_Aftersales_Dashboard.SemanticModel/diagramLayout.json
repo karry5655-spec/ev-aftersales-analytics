@@ -1,0 +1,142 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 74.100348125370829,
+            "y": 174.79348537410044
+          },
+          "nodeIndex": "dim_component",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 655.65979551643341,
+            "y": 248.58810174498268
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 448.21968708607034
+          },
+          "nodeIndex": "dim_model",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1241.1885408530404,
+            "y": 122.91712105024192
+          },
+          "nodeIndex": "dim_site",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1363.3721836721613,
+            "y": 656.436488000937
+          },
+          "nodeIndex": "dim_unit",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1597.3721836721611,
+            "y": 255.21824400046847
+          },
+          "nodeIndex": "fact_bus_cost",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 369.05574321815152,
+            "y": 151.39375546409008
+          },
+          "nodeIndex": "fact_complaints",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 942.699292146173,
+            "y": -50
+          },
+          "nodeIndex": "fact_issues",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.02615092371872,
+            "y": 379.08998065744584
+          },
+          "nodeIndex": "fact_recalls",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.4102241707462,
+            "y": 303.74183131805796
+          },
+          "nodeIndex": "fact_service_orders",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "所有表",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "所有表",
+  "defaultDiagram": "所有表"
+}

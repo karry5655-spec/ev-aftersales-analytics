@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EV_Aftersales_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e50e2d7-9968-43ad-a9e8-ef79ef4d92fb"
+  }
+}

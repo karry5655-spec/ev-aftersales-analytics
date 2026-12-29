@@ -1,0 +1,6 @@
+publisher,dataset,url,collection,coverage,updated,rows_read,scope,terms,release
+City of Mesa,Fleet Services Repair,https://citydata.mesaaz.gov/d/dxp5-uzjy,Administrative work orders,2022-2025,2026-12-22,115702,Mixed equipment incl PM,Mesa Open Data Terms,Aggregates only
+City of Mesa,Fleet Parts Inventory,https://citydata.mesaaz.gov/d/kcmk-yah6,Stock issues by site and month,2022-2025,2026-12-02,96,2 locations,Mesa Open Data Terms,Aggregates only
+NHTSA,Complaints,https://www.nhtsa.gov/nhtsa-datasets-and-apis,Submitted complaints by component,2020-2026 archive,2026-12-29,649815,2022-25 receipt and model years six BEVs,Public agency files no blanket rights to narratives,Aggregates only
+NHTSA,Recalls,https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip,Part 573 campaign reports,Post 2010 archive,2026-12-29,250329,2022-25 receipt and model years six BEVs,Public agency facts,Aggregates only
+NREL,Foothill Transit battery electric bus evaluation,https://docs.nlr.gov/docs/fy21osti/80022.pdf,Work order analysis with standardized labor,2020,2021,5,C.2 and E.2 depot-fleet groups,Report terms apply to publication,Selected factual aggregates only

@@ -1,0 +1,862 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "dim_component",
+        "columns": [
+          {
+            "name": "component",
+            "sourceColumn": "component",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "system",
+            "sourceColumn": "system",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "component_key",
+            "sourceColumn": "component_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_component",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/dim_component.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"component\", type text}, {\"system\", type text}, {\"component_key\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "yr",
+            "sourceColumn": "yr",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mo",
+            "sourceColumn": "mo",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/dim_date.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"day\", type date}, {\"yr\", Int64.Type}, {\"mo\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_model",
+        "columns": [
+          {
+            "name": "make",
+            "sourceColumn": "make",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "sourceColumn": "model",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model_year",
+            "sourceColumn": "model_year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model_key",
+            "sourceColumn": "model_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_model",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/dim_model.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"make\", type text}, {\"model\", type text}, {\"model_year\", Int64.Type}, {\"model_key\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_site",
+        "columns": [
+          {
+            "name": "site",
+            "sourceColumn": "site",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "label",
+            "sourceColumn": "label",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_site",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/dim_site.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"site\", type text}, {\"label\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_unit",
+        "columns": [
+          {
+            "name": "unit_key",
+            "sourceColumn": "unit_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_unit",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/dim_unit.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"unit_key\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_bus_cost",
+        "columns": [
+          {
+            "name": "depot",
+            "sourceColumn": "depot",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fleet",
+            "sourceColumn": "fleet",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "report_page",
+            "sourceColumn": "report_page",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "miles",
+            "sourceColumn": "miles",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "parts_usd",
+            "sourceColumn": "parts_usd",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "labor_hours",
+            "sourceColumn": "labor_hours",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "labor_usd",
+            "sourceColumn": "labor_usd",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "standard_usd",
+            "sourceColumn": "standard_usd",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "per_bus",
+            "sourceColumn": "per_bus",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "per_mile",
+            "sourceColumn": "per_mile",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_bus_cost",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/fact_bus_cost.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"depot\", type text}, {\"fleet\", type text}, {\"report_page\", Int64.Type}, {\"miles\", type number}, {\"parts_usd\", type number}, {\"labor_hours\", type number}, {\"labor_usd\", type number}, {\"standard_usd\", type number}, {\"per_bus\", type number}, {\"per_mile\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_complaints",
+        "columns": [
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": false
+          },
+          {
+            "name": "model_key",
+            "sourceColumn": "model_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "component_key",
+            "sourceColumn": "component_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_complaints",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/fact_complaints.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"event_id\", type text}, {\"day\", type date}, {\"model_key\", Int64.Type}, {\"component_key\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_issues",
+        "columns": [
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": false
+          },
+          {
+            "name": "site",
+            "sourceColumn": "site",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stock_issue_value",
+            "sourceColumn": "stock_issue_value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "special_order_issue_value",
+            "sourceColumn": "special_order_issue_value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_issue_value",
+            "sourceColumn": "total_issue_value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_issue_quantity",
+            "sourceColumn": "total_issue_quantity",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "part_delay_count",
+            "sourceColumn": "part_delay_count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "part_delay_hours",
+            "sourceColumn": "part_delay_hours",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delta",
+            "sourceColumn": "delta",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flag",
+            "sourceColumn": "flag",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_issues",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/fact_issues.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"day\", type date}, {\"site\", type text}, {\"stock_issue_value\", Int64.Type}, {\"special_order_issue_value\", Int64.Type}, {\"total_issue_value\", Int64.Type}, {\"total_issue_quantity\", Int64.Type}, {\"part_delay_count\", Int64.Type}, {\"part_delay_hours\", Int64.Type}, {\"delta\", Int64.Type}, {\"flag\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_recalls",
+        "columns": [
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": false
+          },
+          {
+            "name": "model_key",
+            "sourceColumn": "model_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "component_key",
+            "sourceColumn": "component_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_recalls",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/fact_recalls.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"event_id\", type text}, {\"day\", type date}, {\"model_key\", Int64.Type}, {\"component_key\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_service_orders",
+        "columns": [
+          {
+            "name": "order_key",
+            "sourceColumn": "order_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_key",
+            "sourceColumn": "unit_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "sourceColumn": "day",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "isKey": false
+          },
+          {
+            "name": "site",
+            "sourceColumn": "site",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "sourceColumn": "reason",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "start_at",
+            "sourceColumn": "start_at",
+            "dataType": "dateTime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "end_at",
+            "sourceColumn": "end_at",
+            "dataType": "dateTime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "minutes",
+            "sourceColumn": "minutes",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_delay",
+            "sourceColumn": "has_delay",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gap_days",
+            "sourceColumn": "gap_days",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "next_days",
+            "sourceColumn": "next_days",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "long_flag",
+            "sourceColumn": "long_flag",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_service_orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Input = Csv.Document(File.Contents(DataFolder & \"/fact_service_orders.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Input, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"order_key\", Int64.Type}, {\"unit_key\", Int64.Type}, {\"day\", type date}, {\"site\", type text}, {\"reason\", type text}, {\"start_at\", type datetime}, {\"end_at\", type datetime}, {\"minutes\", type number}, {\"has_delay\", Int64.Type}, {\"gap_days\", type number}, {\"next_days\", type number}, {\"long_flag\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Service Orders",
+            "expression": "DISTINCTCOUNT(fact_service_orders[order_key])",
+            "description": "仅纳入已关闭 REPAIR 工单",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unique Units",
+            "expression": "DISTINCTCOUNT(fact_service_orders[unit_key])",
+            "description": "去重车辆及设备编号，可能含拖车",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat Service Units",
+            "expression": "COUNTROWS(FILTER(VALUES(fact_service_orders[unit_key]), [Total Service Orders] > 1)) + 0",
+            "description": "所选期内至少两张工单的设备数",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat Service Rate",
+            "expression": "DIVIDE([Repeat Service Units],[Unique Units])",
+            "description": "设备重复服务占比，不能解释为车主留存",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Average Repair Duration",
+            "expression": "AVERAGE(fact_service_orders[minutes])/1440",
+            "description": "开单至结束的自然日，包含等待",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Average Service Interval",
+            "expression": "AVERAGE(fact_service_orders[gap_days])",
+            "description": "相邻开单日期间隔，前单可在所选期之前",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Long Orders",
+            "expression": "SUM(fact_service_orders[long_flag])",
+            "description": "超过所属站点全期 P99 的工单",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Delay Rate",
+            "expression": "DIVIDE(SUM(fact_service_orders[has_delay]),[Total Service Orders])",
+            "description": "带延迟标记的工单占比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Issued Value",
+            "expression": "SUM(fact_issues[total_issue_value])",
+            "description": "梅萨配件出库金额，美元，独立于工单",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Stock Value",
+            "expression": "SUM(fact_issues[stock_issue_value])",
+            "description": "常备件出库金额",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Special Value",
+            "expression": "SUM(fact_issues[special_order_issue_value])",
+            "description": "专项订购件出库金额",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Issued Quantity",
+            "expression": "SUM(fact_issues[total_issue_quantity])",
+            "description": "配件出库数量",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Special Share",
+            "expression": "DIVIDE([Special Value],[Issued Value])",
+            "description": "专项订购件出库金额占比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Previous Month Issued",
+            "expression": "IF(HASONEVALUE(dim_date[mo]),CALCULATE([Issued Value],DATEADD(dim_date[day],-1,MONTH)))",
+            "description": "单月上下文的上月出库额",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Previous Year Issued",
+            "expression": "IF(HASONEVALUE(dim_date[mo]),CALCULATE([Issued Value],SAMEPERIODLASTYEAR(dim_date[day])))",
+            "description": "单月上下文的去年同期出库额",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Monthly Issue Growth",
+            "expression": "DIVIDE([Issued Value]-[Previous Month Issued],[Previous Month Issued])",
+            "description": "出库额环比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Yearly Issue Growth",
+            "expression": "DIVIDE([Issued Value]-[Previous Year Issued],[Previous Year Issued])",
+            "description": "出库额同比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Monthly Order Growth",
+            "expression": "VAR P = IF(HASONEVALUE(dim_date[mo]),CALCULATE([Total Service Orders],DATEADD(dim_date[day],-1,MONTH))) RETURN DIVIDE([Total Service Orders]-P,P)",
+            "description": "月度开单量环比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Order YTD",
+            "expression": "TOTALYTD([Total Service Orders],dim_date[day])",
+            "description": "本年累计维修单",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Issued YTD",
+            "expression": "TOTALYTD([Issued Value],dim_date[day])",
+            "description": "本年累计出库额",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Issue Contribution",
+            "expression": "DIVIDE([Issued Value],CALCULATE([Issued Value],ALLSELECTED(dim_site)))",
+            "description": "所选站点内金额贡献",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Rolling 3M Issued",
+            "expression": "VAR T = DATESINPERIOD(dim_date[day], MAX(dim_date[day]), -3, MONTH) VAR M = CALCULATE(DISTINCTCOUNT(dim_date[mo]),REMOVEFILTERS(dim_date),T) RETURN IF(M=3 && HASONEVALUE(dim_date[mo]), CALCULATE([Issued Value],REMOVEFILTERS(dim_date),T)/3)",
+            "description": "三个完整月出库金额均值",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Total Parts Cost",
+            "expression": "SUM(fact_bus_cost[parts_usd])",
+            "description": "2020 公交配件成本，含维护",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Total Labor Cost",
+            "expression": "SUM(fact_bus_cost[labor_usd])",
+            "description": "公交人工，报告按每小时 50 美元标准化",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Standard Maintenance",
+            "expression": "SUM(fact_bus_cost[standard_usd])",
+            "description": "公交标准化维保费用，含计划保养",
+            "formatString": "\"$\"#,0.00"
+          },
+          {
+            "name": "Parts Cost Percentage",
+            "expression": "DIVIDE([Total Parts Cost],[Standard Maintenance])",
+            "description": "同口径公交配件占比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Labor Cost Percentage",
+            "expression": "DIVIDE([Total Labor Cost],[Standard Maintenance])",
+            "description": "同口径公交人工占比",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "USD per Mile",
+            "expression": "DIVIDE([Standard Maintenance],SUM(fact_bus_cost[miles]))",
+            "description": "按里程加权的标准化维保成本",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Complaints",
+            "expression": "DISTINCTCOUNT(fact_complaints[event_id])",
+            "description": "去重 ODI 编号",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recall Campaigns",
+            "expression": "DISTINCTCOUNT(fact_recalls[event_id])",
+            "description": "去重召回活动编号",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Reported Models",
+            "expression": "COUNTROWS(SUMMARIZE(fact_complaints,dim_model[model]))",
+            "description": "投诉涉及的车型",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Reported Systems",
+            "expression": "COUNTROWS(SUMMARIZE(fact_complaints,dim_component[system]))",
+            "description": "投诉涉及的系统数",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Model Volume Rank",
+            "expression": "RANKX(ALLSELECTED(dim_model[model]),[Complaints],,DESC,Dense)",
+            "description": "按报告量排序，不能衡量可靠性",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Next 30 Days",
+            "expression": "VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-30) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=30,1,0)),COUNTROWS(E))",
+            "description": "窗口充分的开单中 30 天内同设备再开单占比，含同日",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Next 60 Days",
+            "expression": "VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-60) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=60,1,0)),COUNTROWS(E))",
+            "description": "窗口充分的开单中 60 天内同设备再开单占比，含同日",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Next 90 Days",
+            "expression": "VAR E = FILTER(fact_service_orders, fact_service_orders[day] <= DATE(2025,12,31)-90) RETURN DIVIDE(SUMX(E,IF(NOT ISBLANK(fact_service_orders[next_days]) && fact_service_orders[next_days]<=90,1,0)),COUNTROWS(E))",
+            "description": "窗口充分的开单中 90 天内同设备再开单占比，含同日",
+            "formatString": "0.0%;-0.0%;0.0%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e1622f74-fb71-5f06-9601-dffea6e926d0",
+        "fromTable": "fact_complaints",
+        "fromColumn": "component_key",
+        "toTable": "dim_component",
+        "toColumn": "component_key"
+      },
+      {
+        "name": "19820661-9ec2-5a90-b144-d0a944ae0a35",
+        "fromTable": "fact_complaints",
+        "fromColumn": "day",
+        "toTable": "dim_date",
+        "toColumn": "day"
+      },
+      {
+        "name": "48515816-45b9-56ea-8117-4467752b4014",
+        "fromTable": "fact_complaints",
+        "fromColumn": "model_key",
+        "toTable": "dim_model",
+        "toColumn": "model_key"
+      },
+      {
+        "name": "c5c53930-c753-5e89-8306-7f6175ffb004",
+        "fromTable": "fact_issues",
+        "fromColumn": "day",
+        "toTable": "dim_date",
+        "toColumn": "day"
+      },
+      {
+        "name": "910c7261-e435-5768-9eb2-fae6b6ed474a",
+        "fromTable": "fact_issues",
+        "fromColumn": "site",
+        "toTable": "dim_site",
+        "toColumn": "site"
+      },
+      {
+        "name": "ce53fa94-04f4-5929-b28e-b3505e32074c",
+        "fromTable": "fact_recalls",
+        "fromColumn": "component_key",
+        "toTable": "dim_component",
+        "toColumn": "component_key"
+      },
+      {
+        "name": "ccb75391-8965-5e61-bcd8-9195b3b6c530",
+        "fromTable": "fact_recalls",
+        "fromColumn": "day",
+        "toTable": "dim_date",
+        "toColumn": "day"
+      },
+      {
+        "name": "c589340f-d47c-522f-9431-0f1501fdb7e4",
+        "fromTable": "fact_recalls",
+        "fromColumn": "model_key",
+        "toTable": "dim_model",
+        "toColumn": "model_key"
+      },
+      {
+        "name": "04304cc8-98af-5f6e-be84-f74f2fba3173",
+        "fromTable": "fact_service_orders",
+        "fromColumn": "day",
+        "toTable": "dim_date",
+        "toColumn": "day"
+      },
+      {
+        "name": "12c1ee5c-a4b8-5790-b8e1-360ad36b4cb5",
+        "fromTable": "fact_service_orders",
+        "fromColumn": "site",
+        "toTable": "dim_site",
+        "toColumn": "site"
+      },
+      {
+        "name": "80ae194c-d0cc-5171-8f26-987d784092d5",
+        "fromTable": "fact_service_orders",
+        "fromColumn": "unit_key",
+        "toTable": "dim_unit",
+        "toColumn": "unit_key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"D:/gpt_space/ev-aftersales-analytics/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

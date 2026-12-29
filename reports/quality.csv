@@ -1,0 +1,6 @@
+source,raw,cols,in_scope,after,duplicates,invalid_dates,amount_flags,missing_pct
+Mesa orders,115702,13,94046,94046,0,0,0,0.0037
+Mesa issues,96,10,96,96,0,0,0,0.0
+NHTSA ODI,649815,7,8526,8526,0,0,0,0.0007
+NHTSA recall,250329,7,493,165,328,0,0,0.0
+NREL 2020,5,10,5,5,0,0,0,0.0
