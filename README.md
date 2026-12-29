@@ -1,6 +1,6 @@
 # EV After-Sales Service & Cost Analytics
 
-[English](README.md)  ·  [简体中文](README_CN.md)
+[English](README.md)  ·  [简体中文](README_CN.md)  ·  [Live interactive dashboard](https://karry5655-spec.github.io/ev-aftersales-analytics/)
 
 A data-driven analysis of fleet service operations, inventory costs, repeat work and battery-electric vehicle safety reports.
 
@@ -16,7 +16,7 @@ An independent public-data portfolio for an EV service analytics role. Which sit
 
 ## Live interactive dashboard
 
-For offline use, download the repository and open [dashboard/index.html](dashboard/index.html). Filter by month, shop or product, toggle series and search flagged groups. The bundled page contains aggregates only.
+**[Explore all four pages](https://karry5655-spec.github.io/ev-aftersales-analytics/)** · For offline use, download the repository and open [dashboard/index.html](dashboard/index.html). Filter by month, shop or product, toggle series and search flagged groups. The bundled page contains aggregates only.
 
 ## Power BI Desktop · dashboard preview
 

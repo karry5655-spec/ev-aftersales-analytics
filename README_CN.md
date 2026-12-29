@@ -1,6 +1,6 @@
 # 新能源汽车售后服务与成本分析看板
 
-[English](README.md)  ·  [简体中文](README_CN.md)
+[English](README.md)  ·  [简体中文](README_CN.md)  ·  [在线交互看板](https://karry5655-spec.github.io/ev-aftersales-analytics/)
 
 从维修工单、配件出库和车辆重复开单出发，结合六款纯电车型投诉与召回，分析售后团队需要优先核查的问题。
 
@@ -16,7 +16,7 @@
 
 ## 在线交互看板
 
-离线使用请下载完整仓库并打开 [dashboard/index.html](dashboard/index.html)。支持月份、站点、品牌、车型及车型年筛选，点击图例切换序列，搜索异常汇总。网页仅含汇总数据。
+**[直接打开四页看板](https://karry5655-spec.github.io/ev-aftersales-analytics/)** · 离线使用请下载完整仓库并打开 [dashboard/index.html](dashboard/index.html)。支持月份、站点、品牌、车型及车型年筛选，点击图例切换序列，搜索异常汇总。网页仅含汇总数据。
 
 ## Power BI Desktop · 实际运行截图
 
